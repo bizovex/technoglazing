@@ -1,7 +1,8 @@
 import { Maximize2 } from 'lucide-react';
 import { useState } from 'react';
 import { PaneReveal } from '@/components/animations';
-import { Lightbox, Picture } from '@/components/common';
+import { Picture } from '@/components/common';
+import { Lightbox } from '@/components/common/Lightbox';
 import { images } from '@/data/images';
 import type { GalleryItem } from '@/types';
 import { cx } from '@/utils';
@@ -18,9 +19,9 @@ export function ImageGallery({ keys }: { keys: string[] }) {
         {keys.map((k, i) => (
           <li key={k} className={cx(spans[i] ?? 'md:col-span-6')}>
             <PaneReveal className={cx('aspect-[4/3] md:aspect-auto', heights[i] || 'md:h-[clamp(20rem,34vw,34rem)]')}>
-              <button type="button" onClick={() => setIndex(i)} className="group relative block h-full w-full overflow-hidden" aria-label={`Open image: ${images[k]?.alt}`}>
+              <button type="button" data-cursor="Open" onClick={() => setIndex(i)} className="group relative block h-full w-full overflow-hidden" aria-label={`Open image: ${images[k]?.alt}`}>
                 <Picture image={k} sizes="(min-width:768px) 58vw, 100vw" className="transition-transform duration-[1300ms] ease-pane group-hover:scale-105" />
-                <span aria-hidden="true" className="absolute bottom-4 right-4 grid size-11 translate-y-2 place-items-center bg-ivory opacity-0 transition-all duration-500 ease-pane group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100"><Maximize2 strokeWidth={1.4} className="size-4.5" /></span>
+                <span aria-hidden="true" className="absolute bottom-4 right-4 grid size-11 translate-y-2 place-items-center bg-yellow text-ink opacity-0 transition-all duration-500 ease-pane group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100"><Maximize2 strokeWidth={1.4} className="size-4.5" /></span>
               </button>
             </PaneReveal>
           </li>

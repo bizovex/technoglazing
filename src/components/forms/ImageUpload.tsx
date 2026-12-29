@@ -31,23 +31,23 @@ export function ImageUpload({ value, onChange }: { value: Upload[]; onChange: (u
 
   return (
     <div>
-      <p className="font-medium" id={`${id}-label`}>Photographs <span className="font-normal text-charcoal/70">(optional)</span></p>
+      <p className="font-medium" id={`${id}-label`}>Photographs <span className="font-normal opacity-70">(optional)</span></p>
       <label
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-        className={cx('mt-3 flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed p-6 text-center transition-colors duration-300 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-bronze', over ? 'border-forest bg-beige' : 'border-charcoal/45 hover:bg-beige/60')}
+        className={cx('mt-3 flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed p-6 text-center transition-colors duration-300 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-yellow', over ? 'border-yellow bg-current/10' : 'border-current/45 hover:bg-current/5')}
       >
-        <ImagePlus aria-hidden="true" strokeWidth={1.1} className="size-8 text-walnut" />
+        <ImagePlus aria-hidden="true" strokeWidth={1.1} className="size-8 text-(--accent)" />
         <span className="font-medium">Choose images or drop them here</span>
-        <span id={`${id}-hint`} className="text-[0.93rem] text-charcoal/70">Up to {MAX} images. JPG, PNG or WebP, {MAX_MB} MB each.</span>
+        <span id={`${id}-hint`} className="text-[0.93rem] opacity-70">Up to {MAX} images. JPG, PNG or WebP, {MAX_MB} MB each.</span>
         <input type="file" multiple accept={TYPES.join(',')} aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`} className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
       </label>
-      <p role="alert" className={cx('text-[0.93rem] font-medium text-[#9a3324]', error && 'mt-2')}>{error}</p>
+      <p role="alert" className={cx('text-[0.93rem] font-medium text-(--error)', error && 'mt-2')}>{error}</p>
       {value.length > 0 && (
         <ul className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
           {value.map((u) => (
-            <li key={u.id} className="relative aspect-square overflow-hidden bg-beige">
+            <li key={u.id} className="relative aspect-square overflow-hidden bg-ink">
               <img src={u.url} alt={u.file.name} className="h-full w-full object-cover" />
-              <button type="button" onClick={() => remove(u)} aria-label={`Remove ${u.file.name}`} className="absolute right-0 top-0 grid size-11 place-items-center bg-ivory text-charcoal hover:bg-forest hover:text-ivory"><X className="size-4" /></button>
+              <button type="button" onClick={() => remove(u)} aria-label={`Remove ${u.file.name}`} className="absolute right-0 top-0 grid size-11 place-items-center bg-yellow text-ink hover:bg-white"><X className="size-4" /></button>
             </li>
           ))}
         </ul>

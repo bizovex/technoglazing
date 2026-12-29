@@ -4,8 +4,8 @@
  * Swap a file or edit alt text here; no component changes are needed.
  */
 export const images: Record<string, { alt: string; position?: string }> = {
-  'gable-exterior': { alt: '3D visualisation of a modern British house with a glazed gable at dusk', position: '62% 50%' },
-  'gable-interior': { alt: '3D visualisation of a vaulted living space with oak rafters and glazed end wall' },
+  'gable-exterior': { alt: 'Illustrative visualisation of a brick house with a full-height glazed gable at dusk' },
+  'gable-interior': { alt: 'Illustrative visualisation of a vaulted living room with a glazed end wall' },
   'house-dusk': { alt: 'Low modern house with open glazed living room beneath a large tree at dusk' },
   'house-timber-dusk': { alt: 'House entrance with timber cladding and warm light at dusk' },
   'facade-night': { alt: 'Dark-clad upper storey with tall slatted windows at night' },

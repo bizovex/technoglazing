@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -10,7 +10,7 @@ import { trapFocus } from '@/utils';
 
 interface Props { items: GalleryItem[]; index: number | null; onChange: (i: number | null) => void }
 
-const round = 'grid size-12 place-items-center text-ivory ring-1 ring-ivory/40 transition-colors duration-300 hover:bg-ivory hover:text-charcoal';
+const round = 'grid size-12 place-items-center text-white ring-1 ring-white/40 transition-colors duration-300 hover:bg-yellow hover:text-ink';
 
 export function Lightbox({ items, index, onChange }: Props) {
   const open = index !== null;
@@ -37,27 +37,27 @@ export function Lightbox({ items, index, onChange }: Props) {
   return createPortal(
     <AnimatePresence>
       {item && (
-        <motion.div
+        <m.div
           key="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" onKeyDown={trapFocus}
-          className="fixed inset-0 z-[90] flex flex-col bg-charcoal/97 text-ivory" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
+          className="fixed inset-0 z-[90] flex flex-col on-dark bg-ink/97" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
           onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
           onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touch.current; if (Math.abs(d) > 50) go(d < 0 ? 1 : -1); }}
         >
           <div className="flex items-center justify-between gap-4 p-4 sm:p-6">
-            <p className="text-sm tabular-nums text-ivory/80" aria-live="polite">{index! + 1} of {items.length}</p>
+            <p className="text-sm tabular-nums text-white/80" aria-live="polite">{index! + 1} of {items.length}</p>
             <button ref={closeRef} type="button" onClick={close} className={round} aria-label="Close viewer"><X strokeWidth={1.4} /></button>
           </div>
           <div className="relative min-h-0 flex-1 px-4 sm:px-24" onClick={(e) => e.target === e.currentTarget && close()}>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={index} className="grid h-full place-items-center" initial={{ opacity: 0, scale: 0.975 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} onClick={(e) => e.target === e.currentTarget && close()}>
+              <m.div key={index} className="grid h-full place-items-center" initial={{ opacity: 0, scale: 0.975 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} onClick={(e) => e.target === e.currentTarget && close()}>
                 {item.type === 'image'
                   ? <img src={imageSrc(item.image)} srcSet={imageSrcSet(item.image)} sizes="90vw" alt={images[item.image]?.alt ?? item.caption} className="max-h-full max-w-full object-contain" />
                   : <video src={item.src} poster={imageSrc(item.poster)} controls autoPlay muted loop playsInline className="max-h-full max-w-full" aria-label={item.caption} />}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
           <div className="flex items-center justify-between gap-6 p-4 sm:p-6">
-            <p className="max-w-xl text-ivory/90">{item.caption}</p>
+            <p className="max-w-xl text-white/90">{item.caption}</p>
             {items.length > 1 && (
               <div className="flex shrink-0 gap-2">
                 <button type="button" onClick={() => go(-1)} className={round} aria-label="Previous"><ChevronLeft strokeWidth={1.4} /></button>
@@ -65,7 +65,7 @@ export function Lightbox({ items, index, onChange }: Props) {
               </div>
             )}
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body,

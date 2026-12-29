@@ -1,6 +1,6 @@
 # Image sources
 
-Stock photographs come from Unsplash and are used as placeholders under the [Unsplash Licence](https://unsplash.com/license). `gable-*` files are 3D renders made for this project.
+Stock photographs come from Unsplash and are used as placeholders under the [Unsplash Licence](https://unsplash.com/license). `gable-*` files are covered below.
 
 | File | Source |
 | --- | --- |
@@ -53,6 +53,6 @@ Stock photographs come from Unsplash and are used as placeholders under the [Uns
 | garden-room.webp | https://images.unsplash.com/photo-1600607688960-e095ff83135c |
 | shelving-room.webp | https://images.unsplash.com/photo-1615875605825-5eb9bb5d52ac |
 
-## 3D scene
+## Walkthrough and `gable-*` images
 
-The house was modelled for this project. Its textures, furniture, plants and sky come from [Poly Haven](https://polyhaven.com) and are CC0 (free for any use, no credit needed).
+The home page walkthrough, `walkthrough.mp4` and the `gable-*` images are built by `tools/build-walkthrough.py` from AI-generated renders and video clips supplied for this project. The clips carry a "Veo" mark. They are illustrations, not photographs of completed work.

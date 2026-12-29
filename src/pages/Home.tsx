@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <AboutIntro />
-      <Suspense fallback={<div className="min-h-[200vh]" />}><HomeBelowFold /></Suspense>
+      <Suspense fallback={<div className="min-h-[200vh] bg-navy" />}><HomeBelowFold /></Suspense>
     </>
   );
 }

@@ -6,7 +6,7 @@ export const projectCategories: ('All Projects' | ProjectCategory)[] = [
 
 /**
  * SAMPLE CONTENT. These entries use stock photography to demonstrate the layout and are
- * labelled "Sample" across the site. Replace them with real projects and set isSample: false.
+ * labelled "Demonstration" across the site. Replace them with real projects and set isSample: false.
  */
 export const projects: Project[] = [
   {
