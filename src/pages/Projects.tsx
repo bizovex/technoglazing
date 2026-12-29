@@ -1,4 +1,4 @@
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { EASE } from '@/components/animations';
 import { ProjectCard } from '@/components/cards/ProjectCard';
@@ -20,16 +20,16 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title={['Rooms, details', 'and whole houses.']} image="house-timber-dusk" text="These are sample concepts using illustrative photography. Completed Techno Glazing projects will take their place." />
-      <section className="bg-ivory section-y">
+      <PageHero eyebrow="Demonstration portfolio" title={['Rooms, details', 'and whole houses.']} image="house-timber-dusk" text="These are demonstration concepts using illustrative photography, not completed Techno Glazing projects." />
+      <section className="on-dark bg-navy section-y">
         <div className="shell">
           <h2 className="sr-only">Project gallery</h2>
-          <div className="-mx-[clamp(1.25rem,4.5vw,5rem)] border-b border-charcoal/20">
+          <div className="-mx-[clamp(1.25rem,4.5vw,5rem)] border-b border-white/20">
             <div role="group" aria-label="Filter projects by category" className="no-scrollbar flex gap-7 overflow-x-auto px-[clamp(1.25rem,4.5vw,5rem)] lg:gap-10">
               {projectCategories.map((c) => (
-                <button key={c} type="button" aria-pressed={active === c} onClick={() => setParams(c === 'All Projects' ? {} : { category: c }, { replace: true, preventScrollReset: true })} className={cx('relative min-h-14 shrink-0 whitespace-nowrap text-lg transition-colors duration-300', active === c ? 'text-charcoal' : 'text-charcoal/65 hover:text-charcoal')}>
+                <button key={c} type="button" aria-pressed={active === c} onClick={() => setParams(c === 'All Projects' ? {} : { category: c }, { replace: true, preventScrollReset: true })} className={cx('relative min-h-14 shrink-0 whitespace-nowrap text-lg transition-colors duration-300', active === c ? 'text-yellow' : 'text-white/70 hover:text-white')}>
                   {c}
-                  {active === c && <motion.span layoutId="filter-line" className="absolute inset-x-0 bottom-0 h-0.5 bg-forest" transition={{ duration: 0.5, ease: EASE }} />}
+                  {active === c && <m.span layoutId="filter-line" className="absolute inset-x-0 bottom-0 h-[3px] bg-yellow" transition={{ duration: 0.5, ease: EASE }} />}
                 </button>
               ))}
             </div>
@@ -41,9 +41,9 @@ export default function Projects() {
                 <div key={c} className={cx('flex flex-col gap-y-14 lg:gap-y-20', c === 1 && 'mt-14 md:mt-28')}>
                   <AnimatePresence mode="popLayout" initial={false}>
                     {col.map((p) => (
-                      <motion.div key={p.slug} layout layoutId={p.slug} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.6, ease: EASE }}>
+                      <m.div key={p.slug} layout layoutId={p.slug} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.6, ease: EASE }}>
                         <ProjectCard project={p} ratio={ratios[projects.indexOf(p) % ratios.length]} />
-                      </motion.div>
+                      </m.div>
                     ))}
                   </AnimatePresence>
                 </div>

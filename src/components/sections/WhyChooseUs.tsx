@@ -1,35 +1,41 @@
-import { motion } from 'framer-motion';
-import { Hammer, KeyRound, MessagesSquare, Ruler, ScanEye } from 'lucide-react';
-import { LineReveal, PaneReveal, riseItem, Stagger } from '@/components/animations';
+import { AnimatePresence, m } from 'framer-motion';
+import { useState } from 'react';
+import { EASE, LineReveal, PaneReveal, riseItem, Stagger } from '@/components/animations';
 import { Picture } from '@/components/common';
+import { cx } from '@/utils';
 
 const reasons = [
-  { icon: Hammer, title: 'Quality Workmanship', text: 'Joints, edges and finishes that hold up to a close look and to daily use.' },
-  { icon: ScanEye, title: 'Attention to Detail', text: 'The shadow gap, the handle height, the way a door meets the floor.' },
-  { icon: Ruler, title: 'Bespoke Solutions', text: 'Drawn and made for your room, not adapted from a standard size.' },
-  { icon: MessagesSquare, title: 'Customer-Focused Service', text: 'Plain answers, realistic options and updates without having to chase.' },
-  { icon: KeyRound, title: 'Professional Delivery', text: 'An agreed scope, a sensible sequence and a proper handover.' },
+  { title: 'Quality workmanship', text: 'Joints, edges and finishes that hold up to a close look and to daily use.', image: 'joiner' },
+  { title: 'Attention to detail', text: 'The shadow gap, the handle height, the way a door meets the floor.', image: 'timber-doors' },
+  { title: 'Bespoke solutions', text: 'Drawn and made for your room, not adapted from a standard size.', image: 'shelving-room' },
+  { title: 'Customer-focused service', text: 'Plain answers, realistic options and updates without having to chase.', image: 'signing' },
+  { title: 'Professional delivery', text: 'An agreed scope, a sensible sequence and a proper handover.', image: 'plans' },
 ];
 
 export function WhyChooseUs() {
+  const [active, setActive] = useState(0);
   return (
-    <section className="bg-beige section-y">
+    <section className="on-dark bg-ink section-y">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-32">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow mb-6 text-yellow">Why Techno Glazing</p>
             <h2 className="text-h2"><LineReveal lines={['Good work shows', 'in the details.']} /></h2>
-            <PaneReveal className="pane-l mt-10 aspect-[5/4] lg:mt-14 lg:aspect-[4/5] lg:max-h-[58vh] lg:w-full"><Picture image="joiner" sizes="(min-width:1024px) 40vw, 100vw" /></PaneReveal>
+            <PaneReveal className="mt-10 aspect-[5/4] lg:max-h-[52vh] lg:w-full">
+              <AnimatePresence initial={false}>
+                <m.div key={active} className="absolute inset-0" initial={{ opacity: 0, scale: 1.15 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7, ease: EASE }}>
+                  <Picture image={reasons[active].image} sizes="(min-width:1024px) 40vw, 100vw" />
+                </m.div>
+              </AnimatePresence>
+            </PaneReveal>
           </div>
         </div>
         <Stagger className="lg:col-span-6 lg:col-start-7">
-          {reasons.map(({ icon: Icon, title, text }) => (
-            <motion.div key={title} variants={riseItem} className="group grid grid-cols-[3rem_1fr] gap-x-5 border-t border-charcoal/20 py-9 last:border-b sm:grid-cols-[5rem_1fr] lg:py-12">
-              <Icon aria-hidden="true" strokeWidth={1.1} className="mt-1 size-8 text-walnut transition-transform duration-700 ease-pane group-hover:-translate-y-1 sm:size-9" />
-              <div>
-                <h3 className="text-h3">{title}</h3>
-                <p className="mt-3 max-w-[44ch] text-lead text-charcoal/75">{text}</p>
-              </div>
-            </motion.div>
+          {reasons.map((r, i) => (
+            <m.div key={r.title} variants={riseItem} onPointerEnter={() => setActive(i)} onViewportEnter={() => setActive(i)} viewport={{ margin: '-45% 0px -45% 0px' }} className="border-t border-white/20 py-9 last:border-b lg:py-14">
+              <h3 className={cx('text-[clamp(1.8rem,1.2rem+2vw,3rem)] leading-[1.05] tracking-[-0.025em] transition-colors duration-500', active === i ? 'text-yellow' : 'text-white')}>{r.title}</h3>
+              <p className="mt-4 max-w-[44ch] text-lead text-white/75">{r.text}</p>
+            </m.div>
           ))}
         </Stagger>
       </div>

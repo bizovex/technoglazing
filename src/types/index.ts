@@ -1,8 +1,7 @@
 export type ImageKey = string;
 
-export type ServiceSlug =
-  | 'kitchen-solutions' | 'bespoke-wardrobes' | 'interior-design' | 'glazing-solutions'
-  | 'modern-shutters' | 'garage-roofing' | 'construction' | 'storage-solutions';
+/** The URL segment of a service, e.g. 'glazing-solutions'. Any new entry in data/services.ts is valid. */
+export type ServiceSlug = string;
 
 export type ProjectCategory = 'Kitchens' | 'Wardrobes' | 'Interiors' | 'Glazing' | 'Construction' | 'Other Projects';
 

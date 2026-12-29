@@ -24,15 +24,15 @@ export default function Quote() {
   const serviceName = v.service === 'not-sure' ? 'Not sure yet' : getService(v.service)?.title ?? '';
 
   return (
-    <section className="bg-ivory pb-[clamp(5rem,10vw,10rem)] pt-32 lg:pt-44">
+    <section className="on-dark bg-navy pb-[clamp(5rem,10vw,10rem)] pt-32 lg:pt-44">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <h1 className="text-h1"><LineReveal lines={['Tell us about', 'your project.']} delay={0.2} /></h1>
             <Reveal delay={0.4}>
-              <p className="mt-6 max-w-[42ch] text-lead text-charcoal/80">Share what you can. Rough ideas and approximate sizes are fine. Quotations are free.</p>
-              <p className="mt-6">Prefer to talk? <a className="link-line font-medium" href={site.phones[0].href}>{site.phones[0].display}</a></p>
-              <div className="pane-l mt-10 hidden h-[42vh] overflow-hidden lg:block"><Picture image="gable-exterior" sizes="40vw" eager /></div>
+              <p className="mt-6 max-w-[42ch] text-lead text-white/80">Share what you can. Rough ideas and approximate sizes are fine. Quotations are free.</p>
+              <p className="mt-6">Prefer to talk? <a className="link-line font-semibold text-yellow" href={site.phones[0].href}>{site.phones[0].display}</a></p>
+              <div className="mt-10 hidden h-[42vh] overflow-hidden lg:block"><Picture image="gable-exterior" sizes="40vw" eager /></div>
             </Reveal>
           </div>
         </div>
@@ -58,8 +58,8 @@ export default function Quote() {
                 <div className="sm:col-span-2"><ChoiceField label="Preferred contact method" name="contact" options={['Phone', 'Email', 'WhatsApp']} value={v.contact} onChange={(x) => form.set('contact', x)} /></div>
                 <div className="sm:col-span-2"><ImageUpload value={files} onChange={setFiles} /></div>
                 <div className="sm:col-span-2">
-                  <Button type="submit" arrow className="w-full sm:w-auto">Request a Free Quote</Button>
-                  <p className="mt-4 text-[0.95rem] text-charcoal/75">Preview version: this form checks your details but does not send them.</p>
+                  <Button type="submit" arrow>Request a Free Quote</Button>
+                  <p className="mt-4 text-[0.95rem] text-white/75">Preview version: this form checks your details but does not send them.</p>
                 </div>
               </form>
             </Reveal>

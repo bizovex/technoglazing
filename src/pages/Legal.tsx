@@ -18,7 +18,7 @@ const copy = {
     title: 'Terms & Conditions',
     sections: [
       ['About this website', 'The information on this website is general and is provided to introduce the services of Techno Glazing Ltd. It is not a quotation or an offer.'],
-      ['Images and projects', 'Photographs, 3D visualisations and projects marked “Sample” are illustrative. They do not show work completed by the company.'],
+      ['Images and projects', 'Photographs, 3D visualisations and projects marked “Demonstration” are illustrative. They do not show work completed by the company.'],
       ['Quotations', 'The scope, price and terms for any work are those set out in the written quotation agreed for that project.'],
       ['Links', 'This website links to Instagram and WhatsApp. Those services have their own terms and privacy policies.'],
       ['Contact', `Questions about these terms can be sent to ${site.email}.`],
@@ -30,14 +30,14 @@ export default function Legal({ page }: { page: keyof typeof copy }) {
   const { title, sections } = copy[page];
   usePageTitle(title);
   return (
-    <article className="bg-ivory pb-[clamp(5rem,10vw,10rem)] pt-36 lg:pt-48">
+    <article className="on-dark bg-navy pb-[clamp(5rem,10vw,10rem)] pt-36 lg:pt-48">
       <div className="shell grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h1 className="text-h1"><LineReveal lines={[title]} delay={0.15} /></h1>
-          <p className="mt-6 inline-block bg-beige px-4 py-2.5">Draft for client review</p>
+          <p className="mt-6 inline-block bg-yellow px-4 py-2.5 font-semibold text-ink">Draft for client review</p>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          {sections.map(([h, t]) => <section key={h} className="border-t border-charcoal/20 py-8"><h2 className="text-h3">{h}</h2><p className="mt-3 max-w-[62ch] break-words text-lead text-charcoal/80">{t}</p></section>)}
+          {sections.map(([h, t]) => <section key={h} className="border-t border-white/20 py-8"><h2 className="text-h3">{h}</h2><p className="mt-3 max-w-[62ch] break-words text-lead text-white/80">{t}</p></section>)}
         </div>
       </div>
     </article>

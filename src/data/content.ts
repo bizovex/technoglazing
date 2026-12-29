@@ -18,7 +18,7 @@ export const testimonials: Testimonial[] = [
 
 export const gallery: GalleryItem[] = [
   { type: 'image', image: 'living-glazed', caption: 'Open-plan living with full-width glazing' },
-  { type: 'video', src: '/media/walkthrough.mp4', poster: 'gable-interior', caption: 'Glazed gable walkthrough, 3D visualisation' },
+  { type: 'video', src: '/media/walkthrough.mp4', poster: 'gable-interior', caption: 'House walkthrough, illustrative visualisation' },
   { type: 'image', image: 'wardrobe-dark', caption: 'Lit open wardrobe in dark timber' },
   { type: 'image', image: 'terrace-night', caption: 'Living space opening to a terrace' },
   { type: 'image', image: 'kitchen-walnut', caption: 'Walnut and black kitchen' },

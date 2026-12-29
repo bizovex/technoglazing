@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { gsap, ScrollTrigger } from '@/components/animations';
+import { WALK_SMOOTHING } from '@/components/animations/settings';
 import { clamp } from '@/utils';
 
 /**
@@ -15,7 +16,7 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>, onFrame: (
     let value = 0;
     let running = false;
     const tick = (_t: number, delta: number) => {
-      value += (target - value) * (1 - Math.exp(-delta / 130));
+      value += (target - value) * (1 - Math.exp(-delta / WALK_SMOOTHING));
       if (Math.abs(target - value) < 0.0004) { value = target; gsap.ticker.remove(tick); running = false; }
       cb.current(value);
     };
